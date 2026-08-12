@@ -15,6 +15,7 @@ import ModalNuevaMascota from "../../modulos/cliente/modals/ModalNuevaMascota";
 export default function ClientDashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  console.log("Usuario en ClientDashboard:", user);
 
   const [activeTab, setActiveTab] = useState("pets");
 

@@ -12,16 +12,16 @@ import { useState } from "react";
 import { registroUsuario } from "../../api/UserApi";
 
 export default function RegistroForm({ onSuccess }) {
-  // 👁️ Mostrar / ocultar contraseña
+  //  Mostrar / ocultar contraseña
   const [showPassword, setShowPassword] = useState(false);
 
-  // ❌ Error general (mensaje global)
+  //  Error general (mensaje global)
   const [error, setError] = useState("");
 
-  // ⚠️ Errores por campo (backend)
+  //  Errores por campo (backend)
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // 📦 Estado principal del formulario
+  //  Estado principal del formulario
   const [formData, setFormData] = useState({
     nombre: "",
     apellido: "",
@@ -41,7 +41,7 @@ export default function RegistroForm({ onSuccess }) {
     roles: ["ROLE_Cliente"],
   });
 
-  // 📄 Tipos de documento
+  //  Tipos de documento
   const documentTypes = [
     { value: "", label: "Seleccione..." },
     { value: "CC", label: "Cédula de Ciudadanía" },
