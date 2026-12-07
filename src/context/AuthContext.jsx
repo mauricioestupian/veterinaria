@@ -1,70 +1,133 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
-// Creamos el contexto
-export const AuthContext = createContext();
+// ======================================================
+// CREACIÓN DEL CONTEXTO DE AUTENTICACIÓN
+// ======================================================
 
-// Provider (envuelve toda la app)
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+// Permite compartir la información del usuario autenticado
+// entre los diferentes componentes de la aplicación.
 
-  // Cargar sesión al iniciar la app
-  useEffect(() => {
-    const stored = localStorage.getItem("auth");
+export const AuthContext = createContext(null);
 
-    if (stored) {
-      const parsed = JSON.parse(stored);
+// ======================================================
+// PROVEEDOR DEL CONTEXTO
+// ======================================================
 
-      try {
-        // Decodificar token JWT
-        const payload = JSON.parse(atob(parsed.token.split(".")[1]));
-        const now = Date.now() / 1000;
+export const AuthProvider = ({ children }) => {
+  // Estado que almacena la información del usuario autenticado.
+  // Inicialmente verificamos si existe una sesión almacenada
+  // en sessionStorage.
 
-        // Validar expiración
-        if (payload.exp > now) {
-          setUser(parsed);
-        } else {
-          localStorage.removeItem("auth"); // token expirado
-        }
-      } catch (error) {
-        localStorage.removeItem("auth"); // token inválido
-      }
+  const [user, setUser] = useState(() => {
+    try {
+      const usuarioGuardado = sessionStorage.getItem("user");
+
+      return usuarioGuardado ? JSON.parse(usuarioGuardado) : null;
+    } catch {
+      // Si la información almacenada no es válida,
+      // iniciamos sin una sesión activa.
+
+      return null;
     }
-  }, []);
+  });
 
-  // Login
+  // ======================================================
+  // INICIAR SESIÓN
+  // ======================================================
+
+  // Recibe la respuesta del backend después de que
+  // el usuario ha sido autenticado correctamente.
+
   const login = (data) => {
-    const roleMap = {
-      ROLE_Admin: "admin",
-      ROLE_Empleado: "empleado",
-      ROLE_Cliente: "cliente",
-    };
+    // Construimos el objeto del usuario autenticado.
+    // Conservamos los nombres de los atributos retornados
+    // por nuestro backend de Spring Boot.
 
-    const roleRaw = data.roles?.[0];
-
-    const userData = {
-      username: data.usuario,
-      token: data.token,
-      nombreCompleto: data.nombreCompleto,
+    const usuario = {
       id: data.id,
-      role: roleMap[roleRaw] || "cliente",
+      user: data.user,
+      nombreCompleto: data.nombreCompleto,
+      roles: data.roles ?? [],
+      token: data.token,
     };
 
-    setUser(userData);
-    localStorage.setItem("auth", JSON.stringify(userData));
+    // Almacenamos la información en sessionStorage.
+    // Esto permite conservar la sesión al recargar la página.
+
+    sessionStorage.setItem("user", JSON.stringify(usuario));
+
+    // Actualizamos el estado global de autenticación.
+    // Este cambio activa el useEffect de LoginPage,
+    // encargado de redireccionar según el rol.
+
+    setUser(usuario);
   };
 
-  // 🚪 Logout
+  // ======================================================
+  // CERRAR SESIÓN
+  // ======================================================
+
   const logout = () => {
+    // Eliminamos la información almacenada de la sesión.
+
+    sessionStorage.removeItem("user");
+
+    // Restablecemos el estado del usuario autenticado.
+
     setUser(null);
-    localStorage.removeItem("auth");
   };
+
+  // ======================================================
+  // VERIFICAR ROL DEL USUARIO
+  // ======================================================
+
+  // Permite consultar si el usuario autenticado
+  // tiene asignado un determinado rol.
+
+  const tieneRol = (rol) => {
+    return user?.roles?.includes(rol) ?? false;
+  };
+
+  // ======================================================
+  // INFORMACIÓN COMPARTIDA POR EL CONTEXTO
+  // ======================================================
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        tieneRol,
+        token: user?.token ?? null,
+        isAuthenticated: Boolean(user?.token),
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
-}
+};
 
-// Hook personalizado (forma PRO de usar el contexto)
-export const useAuth = () => useContext(AuthContext);
+// ======================================================
+// HOOK PERSONALIZADO useAuth
+// ======================================================
+
+// Facilita el acceso al contexto de autenticación
+// desde cualquier componente de la aplicación.
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+
+  // Verificamos que el componente se encuentre
+  // dentro del proveedor AuthProvider.
+
+  if (!context) {
+    throw new Error("useAuth debe utilizarse dentro de AuthProvider");
+  }
+
+  return context;
+};
+
+// Exportación por defecto del proveedor.
+
+export default AuthProvider;

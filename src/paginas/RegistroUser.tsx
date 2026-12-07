@@ -1,4 +1,4 @@
-import { CheckCircle, X } from "lucide-react";
+import { ArrowLeft, CheckCircle, PawPrint } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -50,14 +50,23 @@ export default function RegistroUser() {
 
     <div className="min-h-screen bg-gray-50 py-8">
 
-      <button
-        onClick={() => navigate("/login")}
-        className="fixed top-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
-      >
-        <X className="w-6 h-6 text-gray-600" />
-      </button>
-
-      <div className="max-w-4xl mx-auto">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <button type="button" onClick={() => navigate('/login')} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2">
+          <ArrowLeft aria-hidden="true" className="size-4"/>
+          Volver al inicio de sesión
+        </button>
+        <header className="mb-4 rounded-3xl border border-emerald-200 bg-[#e7f7ef] p-6 text-emerald-950 sm:p-8">
+          <div className="mb-4 flex items-center gap-3 text-sm font-semibold">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-[#21D196] text-emerald-950">
+              <PawPrint aria-hidden="true" className="size-5"/>
+            </span>
+            VetCare · Clínica veterinaria
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight">Crea tu cuenta</h1>
+          <p className="mt-2 max-w-xl text-emerald-900">
+            Regístrate como cliente para gestionar tus mascotas y citas con VetCare.
+          </p>
+        </header>
 
         <RegistroForm onSuccess={handleSuccess} />
 
