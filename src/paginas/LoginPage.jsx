@@ -115,7 +115,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <h2 className="text-3xl text-gray-900 mb-2">Bienvenido</h2>
+            <h2 className="text-3xl text-gray-900 mb-2">Bienvenido Carolina</h2>
 
             <p className="text-gray-600">
               Ingresa tus credenciales para acceder al sistema

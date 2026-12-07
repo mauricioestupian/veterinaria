@@ -37,7 +37,7 @@ export default function Equipo() {
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Profesionales altamente calificados dedicados al cuidado de tus
-            mascotas
+            mascotas para un ejemplo
           </p>
         </div>
 

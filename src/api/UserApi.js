@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/usuarios";
+const API_URL = "http://52.206.74.35:8080/api/usuarios";
 
 // 🔧 Normaliza errores (ej: "documento.numero" → "numero")
 const normalizeErrors = (errors) => {
