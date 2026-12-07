@@ -118,6 +118,41 @@ export default function LoginPage() {
   }, [user, navigate]);
 
   // ======================================================
+  // MODAL DE SERVICIO NO DISPONIBLE
+  // ======================================================
+
+  // Este efecto se ejecuta cuando cambia el estado
+  // servicioNoDisponible.
+  //
+  // showModal() permite abrir un dialog nativo de HTML
+  // y bloquear temporalmente la interacción con el fondo.
+
+  useEffect(() => {
+    const modal = modalRef.current;
+
+    if (servicioNoDisponible && modal && !modal.open) {
+      modal.showModal();
+    }
+  }, [servicioNoDisponible]);
+
+  // ======================================================
+  // REGRESAR A LA PÁGINA PRINCIPAL
+  // ======================================================
+
+  // Función utilizada por el botón cerrar del formulario
+  // y por el modal de servicio no disponible.
+
+  const volverInicio = () => {
+    // Cerramos el modal si se encuentra abierto.
+    if (modalRef.current?.open) {
+      modalRef.current.close();
+    }
+
+    // Redireccionamos a la página principal.
+    navigate("/", { replace: true });
+  };
+
+  // ======================================================
   // AUTENTICACIÓN DEL USUARIO
   // ======================================================
 
